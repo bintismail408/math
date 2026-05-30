@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Congruence in Geometry | Tanzanian Mathematics Syllabus</title>
+    <!-- MathJax for LaTeX rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f7f0;
+            color: #1e2a1e;
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            padding: 1.5rem 2rem 2rem 2rem;
+        }
+
+        /* header & syllabus badge */
+        .header {
+            border-bottom: 3px solid #2c7a2c;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        h1 {
+            font-size: 1.9rem;
+            color: #1a4d1a;
+            letter-spacing: -0.5px;
+        }
+        .syllabus-badge {
+            background: #e9f5e9;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #2b6e2b;
+            border: 1px solid #b7dcb7;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin: 1rem 0 0.75rem 0;
+            color: #1e4620;
+            border-left: 6px solid #3b9e3b;
+            padding-left: 15px;
+        }
+        h3 {
+            margin: 1rem 0 0.5rem 0;
+            color: #2a5c2a;
+            font-size: 1.3rem;
+        }
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        /* definition & rules cards */
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1rem 0 1.5rem;
+        }
+        .card {
+            background: #fefdf7;
+            border-radius: 24px;
+            padding: 1rem 1.5rem;
+            flex: 1 1 260px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #dde6dd;
+            transition: 0.2s;
+        }
+        .card strong {
+            color: #2b6e2b;
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* figures section with canvas */
+        .figures-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            background: #f9fef7;
+            border-radius: 28px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            border: 1px solid #cde2cd;
+        }
+        .figure-card {
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            padding: 1rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            flex: 1 1 280px;
+        }
+        .figure-card p {
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        canvas {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin: 6px 0;
+            width: 100%;
+            height: auto;
+            border: 1px solid #c0ddc0;
+        }
+
+        /* quiz section */
+        .quiz-area {
+            background: #fcf9ea;
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border-left: 8px solid #f5b042;
+        }
+        .question-item {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 1.2rem;
+            padding: 1rem 1.2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #f0e1b9;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: baseline;
+        }
+        .q-num {
+            background: #3b9e3b;
+            color: white;
+            border-radius: 40px;
+            width: 26px;
+            height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 0.5rem 0 0.3rem 0;
+            align-items: center;
+        }
+        .options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            background: #fef6e0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            transition: 0.1s;
+        }
+        input[type="radio"] {
+            accent-color: #2c7a2c;
+        }
+        .feedback {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            padding-left: 0.5rem;
+            border-left: 3px solid #ddd;
+        }
+        .correct-fb {
+            color: #1f6d1f;
+            font-weight: 500;
+        }
+        .wrong-fb {
+            color: #b13e3e;
+        }
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        button {
+            background: #2b6e2b;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 10px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        button:hover {
+            background: #1e551e;
+            transform: scale(0.98);
+        }
+        .reset-btn {
+            background: #8b6b3c;
+        }
+        .reset-btn:hover {
+            background: #6d4f2a;
+        }
+        .score {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: #eaf7ea;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+        hr {
+            margin: 1rem 0;
+            border-color: #d4e2d4;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #5d6e5d;
+        }
+        @media (max-width: 680px) {
+            .container {
+                padding: 1rem;
+            }
+            .options {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📐 Congruence of Triangles</h1>
+        <div class="syllabus-badge">📘 Tanzania Secondary School · Form III / IV (Basic Mathematics)</div>
+    </div>
+
+    <!-- theory section -->
+    <div class="section">
+        <h2>🔷 Definition & Conditions for Congruence</h2>
+        <p>Two geometric figures are <strong>congruent</strong> if they have exactly the same shape and size. In triangles, congruence means corresponding sides are equal and corresponding angles are equal. <br> According to the <strong>Tanzanian Syllabus</strong>, we use four main tests (rules) to prove triangle congruence:</p>
+        <div class="card-grid">
+            <div class="card"><strong>✧ SSS (Side-Side-Side)</strong><br>All three sides of one triangle are equal to the three sides of another triangle.</div>
+            <div class="card"><strong>✧ SAS (Side-Angle-Side)</strong><br>Two sides and the included angle of one triangle equal two sides & included angle of another.</div>
+            <div class="card"><strong>✧ ASA (Angle-Side-Angle)</strong><br>Two angles and the included side equal.</div>
+            <div class="card"><strong>✧ AAS (Angle-Angle-Side)</strong><br>Two angles and a non-included side equal.</div>
+            <div class="card"><strong>⚠️ RHS (Right-angle-Hypotenuse-Side)</strong><br>For right triangles: hypotenuse and one leg equal.</div>
+        </div>
+        <p style="margin-top: 6px;">👉 Congruent figures can be mapped onto each other by rigid motions (rotation, reflection, translation).</p>
+    </div>
+
+    <!-- Figures: illustrative diagrams using Canvas (Congruent triangles) -->
+    <div class="section">
+        <h2>📐 Visual Examples (Congruent Pairs)</h2>
+        <div class="figures-container">
+            <div class="figure-card">
+                <p><strong>SSS Congruence</strong> – Both triangles have sides 4, 5, 6 units.</p>
+                <canvas id="canvasSSS" width="300" height="180" style="width:100%; max-width:300px; height:auto;"></canvas>
+                <p>\( \triangle ABC \cong \triangle DEF \) by SSS</p>
+            </div>
+            <div class="figure-card">
+                <p><strong>SAS Congruence</strong> – Two sides & included angle equal.</p>
+                <canvas id="canvasSAS" width="300" height="180" style="width:100%; max-width:300px; height:auto;"></canvas>
+                <p>\( \triangle PQR \cong \triangle XYZ \) by SAS</p>
+            </div>
+            <div class="figure-card">
+                <p><strong>ASA Congruence</strong> – Two angles & included side equal.</p>
+                <canvas id="canvasASA" width="300" height="180" style="width:100%; max-width:300px; height:auto;"></canvas>
+                <p>\( \triangle LMN \cong \triangle UVW \) by ASA</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10 Questions Quiz (based on Tanzanian style) -->
+    <div class="section">
+        <h2>📝 Self-Assessment: 10 Questions on Congruence</h2>
+        <div class="quiz-area">
+            <div id="scoreDisplay" class="score">⭐ Score: 0 / 10</div>
+            <div id="questionsContainer"></div>
+            <div class="btn-group">
+                <button id="submitQuiz">✅ Submit Answers</button>
+                <button id="resetQuiz" class="reset-btn">🔄 Reset Quiz</button>
+            </div>
+        </div>
+    </div>
+    <footer>
+        📍 Alignment with Tanzania Basic Mathematics Syllabus: Congruence (Geometry) · Includes drawing interpretation, theorems, and problem solving.
+    </footer>
+</div>
+
+<script>
+    // -------- Draw Figures on Canvas (simple but clear congruent pairs) ----------
+    // Helper: draw triangle with vertices and labeling
+    function drawTriangle(ctx, points, labels, color = '#1e5a1e', dashed = false) {
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, points[0].y);
+        ctx.lineTo(points[1].x, points[1].y);
+        ctx.lineTo(points[2].x, points[2].y);
+        ctx.closePath();
+        if (dashed) {
+            ctx.setLineDash([5, 5]);
+        } else {
+            ctx.setLineDash([]);
+        }
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = color;
+        ctx.font = "bold 14px 'Segoe UI'";
+        for (let i = 0; i < labels.length; i++) {
+            ctx.fillStyle = "#2c6e2c";
+            ctx.fillText(labels[i], points[i].x - 8, points[i].y - 5);
+        }
+        // mark equal sides notations (simple dash)
+    }
+
+    // draw matching arcs for angles (approx)
+    function drawArc(ctx, center, radius, startAng, endAng, color="#bb6b2e") {
+        ctx.beginPath();
+        ctx.arc(center.x, center.y, radius, startAng, endAng);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+    }
+
+    // Canvas 1: SSS pair (two triangles side by side)
+    const canvasSSS = document.getElementById('canvasSSS');
+    if (canvasSSS) {
+        const ctx = canvasSSS.getContext('2d');
+        canvasSSS.width = 300; canvasSSS.height = 180;
+        ctx.clearRect(0, 0, 300, 180);
+        // left triangle ABC (sides approx 4,5,6 scale)
+        const A = {x: 40, y: 140}; const B = {x: 110, y: 140}; const C = {x: 75, y: 90};
+        drawTriangle(ctx, [A,B,C], ['A','B','C'], '#1f6d1f');
+        // right triangle DEF (congruent translation)
+        const D = {x: 190, y: 140}; const E = {x: 260, y: 140}; const F = {x: 225, y: 90};
+        drawTriangle(ctx, [D,E,F], ['D','E','F'], '#1f6d1f');
+        ctx.fillStyle = "#333";
+        ctx.font = "italic 12px sans-serif";
+        ctx.fillText("SSS: AB=DE, BC=EF, CA=FD", 70, 30);
+    }
+
+    // SAS figure
+    const canvasSAS = document.getElementById('canvasSAS');
+    if (canvasSAS) {
+        canvasSAS.width = 300; canvasSAS.height = 180;
+        const ctx = canvasSAS.getContext('2d');
+        ctx.clearRect(0, 0, 300, 180);
+        // triangle PQR with side PQ=80, included angle at Q
+        const P = {x: 40, y: 140}; const Q = {x: 120, y: 140}; const R = {x: 100, y: 85};
+        drawTriangle(ctx, [P,Q,R], ['P','Q','R'], '#2a6b2a');
+        const X = {x: 190, y: 140}; const Y = {x: 270, y: 140}; const Z = {x: 250, y: 85};
+        drawTriangle(ctx, [X,Y,Z], ['X','Y','Z'], '#2a6b2a');
+        ctx.fillStyle = "#333";
+        ctx.fillText("SAS: PQ=XY, ∠Q=∠Y, QR=YZ", 55, 28);
+        // mark angle arcs
+        drawArc(ctx, {x: Q.x+5, y: Q.y-2}, 12, 0.2, 0.9, "#cc7722");
+        drawArc(ctx, {x: Y.x+5, y: Y.y-2}, 12, 0.2, 0.9, "#cc7722");
+    }
+
+    // ASA figure
+    const canvasASA = document.getElementById('canvasASA');
+    if (canvasASA) {
+        canvasASA.width = 300; canvasASA.height = 180;
+        const ctx = canvasASA.getContext('2d');
+        ctx.clearRect(0, 0, 300, 180);
+        const L = {x: 35, y: 130}; const M = {x: 115, y: 130}; const N = {x: 80, y: 75};
+        drawTriangle(ctx, [L,M,N], ['L','M','N'], '#1e5e1e');
+        const U = {x: 185, y: 130}; const V = {x: 265, y: 130}; const W = {x: 230, y: 75};
+        drawTriangle(ctx, [U,V,W], ['U','V','W'], '#1e5e1e');
+        ctx.fillText("ASA: ∠L=∠U, LM=UV, ∠M=∠V", 55, 28);
+        drawArc(ctx, {x: L.x+2, y: L.y-4}, 10, 3.8, 4.9, "#bb6b2e");
+        drawArc(ctx, {x: U.x+2, y: U.y-4}, 10, 3.8, 4.9, "#bb6b2e");
+        drawArc(ctx, {x: M.x-5, y: M.y-2}, 9, 2.6, 3.5, "#bb6b2e");
+        drawArc(ctx, {x: V.x-5, y: V.y-2}, 9, 2.6, 3.5, "#bb6b2e");
+    }
+
+    // ---------- 10 Question Dataset (MCQ) -------------
+    const questions = [
+        { text: "Two triangles are congruent if their corresponding sides and angles are _____ .", options: ["Proportional", "Equal", "Supplementary", "Complementary"], correct: 1 },
+        { text: "Which congruence rule states that if three sides of one triangle are equal to three sides of another, the triangles are congruent?", options: ["SAS", "ASA", "SSS", "RHS"], correct: 2 },
+        { text: "In the figure (not shown), ΔABC ≅ ΔDEF by SAS. If AB = 8 cm, BC = 6 cm, and ∠B = 50°, then which side equals DE?", options: ["6 cm", "8 cm", "10 cm", "Cannot tell"], correct: 1 },
+        { text: "Which of the following is NOT a valid triangle congruence test?", options: ["AAS", "SSA", "RHS", "ASA"], correct: 1 },
+        { text: "For two right triangles, if the hypotenuse and one leg are equal, the congruence test is called:", options: ["HL / RHS", "SAS", "SSS", "ASA"], correct: 0 },
+        { text: "If ∆XYZ ≅ ∆PQR, and ∠X = 55°, ∠Y = 65°, then ∠R = ?", options: ["55°", "65°", "60°", "50°"], correct: 2 },
+        { text: "Given ∆KLM ≅ ∆STU, which angle corresponds to ∠M?", options: ["∠S", "∠T", "∠U", "None"], correct: 2 },
+        { text: "Two equilateral triangles with side lengths 5 cm and 7 cm: are they congruent?", options: ["Always", "Sometimes", "Never", "Only if area same"], correct: 2 },
+        { text: "If ∆ABC ≅ ∆DEF by ASA, and AB = 12 cm, ∠A = 40°, ∠B = 70°, which side in ∆DEF is equal to AB?", options: ["DE", "EF", "FD", "No side"], correct: 0 },
+        { text: "Which condition would prove that two isosceles triangles are congruent if their bases and base angles are equal?", options: ["AAS or ASA", "SSA", "AAA", "None"], correct: 0 }
+    ];
+    
+    // Explanation helper for feedback
+    const explanations = [
+        "Congruence means exactly equal in measure, not proportional.",
+        "SSS rule matches side-side-side equality.",
+        "Under SAS, side AB corresponds to DE, so DE = 8 cm.",
+        "SSA is not a valid congruence test (ambiguous case).",
+        "RHS (Right angle-Hypotenuse-Side) is the correct rule for right triangles.",
+        "Sum of angles in triangle =180°, so ∠Z=60°, and ∠R corresponds to ∠Z = 60°.",
+        "Correspondence: K↔S, L↔T, M↔U → ∠M ↔ ∠U.",
+        "They have different side lengths so not congruent (different sizes).",
+        "ASA correspondence: A↔D, B↔E, so side AB=DE.",
+        "Base angles equal and base equal → ASA or AAS, enough for congruence."
+    ];
+
+    let userAnswers = new Array(10).fill(null);
+    let submitted = false;
+    let score = 0;
+
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        if (!container) return;
+        let html = '';
+        questions.forEach((q, idx) => {
+            const selectedVal = userAnswers[idx] !== null ? userAnswers[idx] : '';
+            html += `
+                <div class="question-item" data-qidx="${idx}">
+                    <div class="question-text"><span class="q-num">${idx+1}</span> ${q.text}</div>
+                    <div class="options">
+                        ${q.options.map((opt, optIdx) => {
+                            const isChecked = (selectedVal === optIdx);
+                            return `<label><input type="radio" name="q${idx}" value="${optIdx}" ${isChecked ? 'checked' : ''}> ${opt}</label>`;
+                        }).join('')}
+                    </div>
+                    <div class="feedback" id="fb-${idx}"></div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+        // attach event listeners to radio buttons to store answers dynamically
+        for (let i = 0; i < questions.length; i++) {
+            const radios = document.querySelectorAll(`input[name="q${i}"]`);
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (!submitted) {
+                        userAnswers[i] = parseInt(e.target.value);
+                        updateScoreDisplay(); // just update display but not final scoring until submit
+                        // also clear any old feedback if not submitted
+                        const fbDiv = document.getElementById(`fb-${i}`);
+                        if (fbDiv && !submitted) fbDiv.innerHTML = '';
+                    } else {
+                        // if already submitted, maybe re-evaluate on change? We'll just allow reset by reset button; but for UX, we disable re-submit? allow fresh reset
+                        // but to keep consistent, we block answer changes if submitted? we can allow but better tell user to reset.
+                        // we'll allow but show warning, or auto clear submitted flag? simpler: reset if user changes after submit? Better force reset.
+                        // Let's implement: if submitted and user changes, we reset submitted state? More user-friendly: prompt but we provide reset.
+                        // More robust: if submitted flag true, we show a toast notif? For simplicity, we ignore radio change if submitted, but user can reset.
+                        alert("Quiz already submitted. Please click 'Reset Quiz' to attempt again.");
+                        // revert check to previous stored value
+                        if (userAnswers[i] !== null) {
+                            const prev = userAnswers[i];
+                            radios.forEach(r => { if(parseInt(r.value) === prev) r.checked = true; });
+                        } else {
+                            radios.forEach(r => r.checked = false);
+                        }
+                    }
+                });
+            });
+        }
+    }
+
+    function updateScoreDisplay() {
+        if (!submitted) {
+            document.getElementById('scoreDisplay').innerHTML = `⭐ Score: Not yet submitted | ${userAnswers.filter(a => a !== null).length} / 10 answered`;
+        } else {
+            document.getElementById('scoreDisplay').innerHTML = `⭐ Final Score: ${score} / 10`;
+        }
+    }
+
+    function computeScore() {
+        let correctCount = 0;
+        for (let i = 0; i < questions.length; i++) {
+            if (userAnswers[i] !== null && userAnswers[i] === questions[i].correct) {
+                correctCount++;
+            }
+        }
+        return correctCount;
+    }
+
+    function showFeedback() {
+        for (let i = 0; i < questions.length; i++) {
+            const fbDiv = document.getElementById(`fb-${i}`);
+            if (!fbDiv) continue;
+            const userChoice = userAnswers[i];
+            const correctIdx = questions[i].correct;
+            if (userChoice === null) {
+                fbDiv.innerHTML = `<span class="wrong-fb">❌ Not answered. ${explanations[i]}</span>`;
+                continue;
+            }
+            const isCorrect = (userChoice === correctIdx);
+            if (isCorrect) {
+                fbDiv.innerHTML = `<span class="correct-fb">✅ Correct! ${explanations[i]}</span>`;
+            } else {
+                const correctAnswerText = questions[i].options[correctIdx];
+                fbDiv.innerHTML = `<span class="wrong-fb">❌ Incorrect. Correct answer: ${correctAnswerText}. ${explanations[i]}</span>`;
+            }
+        }
+    }
+
+    function submitQuiz() {
+        submitted = true;
+        score = computeScore();
+        document.getElementById('scoreDisplay').innerHTML = `⭐ Final Score: ${score} / 10`;
+        showFeedback();
+        // disable radios after submit visually but allow reset later
+        for (let i = 0; i < questions.length; i++) {
+            const radios = document.querySelectorAll(`input[name="q${i}"]`);
+            radios.forEach(r => { r.disabled = true; });
+        }
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        userAnswers = new Array(10).fill(null);
+        score = 0;
+        // re-render questions to clear states and re-enable radios
+        renderQuestions();
+        // clear all feedbacks and reinitialize listeners
+        for (let i = 0; i < questions.length; i++) {
+            const fbDiv = document.getElementById(`fb-${i}`);
+            if (fbDiv) fbDiv.innerHTML = '';
+        }
+        // enable all radios again (render already creates new ones, but we also need to re-attach? render will attach new fresh ones)
+        // additionally remove any disabled attribute that was set
+        for (let i = 0; i < questions.length; i++) {
+            const radios = document.querySelectorAll(`input[name="q${i}"]`);
+            radios.forEach(r => { r.disabled = false; });
+        }
+        updateScoreDisplay();
+        // also ensure any stored null answers are updated.
+    }
+
+    // attach buttons
+    document.getElementById('submitQuiz').addEventListener('click', () => {
+        if (submitted) {
+            alert("You have already submitted. Press 'Reset Quiz' to try again.");
+            return;
+        }
+        // check if all questions answered? optional
+        let unanswered = userAnswers.filter(a => a === null).length;
+        if (unanswered > 0) {
+            if (!confirm(`You have ${unanswered} unanswered question(s). Submit anyway?`)) return;
+        }
+        submitQuiz();
+    });
+    document.getElementById('resetQuiz').addEventListener('click', () => {
+        resetQuiz();
+    });
+
+    // initial render
+    renderQuestions();
+    updateScoreDisplay();
+</script>
+</body>
+</html>
